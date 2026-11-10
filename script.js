@@ -196,3 +196,52 @@ certCards.forEach(card => {
         card.style.transition = 'transform 0.1s ease';
     });
 });
+
+// Scroll Progress Bar + Back to Top + Navbar state
+const scrollProgress = document.querySelector('[data-scroll-progress]');
+const scrollTopBtn = document.querySelector('[data-scroll-top]');
+const navbar = document.querySelector('.navbar');
+
+window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const ratio = max > 0 ? doc.scrollTop / max : 0;
+
+    if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
+    if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', window.scrollY > 600);
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// Copy Email Button
+document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const value = btn.getAttribute('data-copy');
+        const label = btn.querySelector('span');
+        try {
+            await navigator.clipboard.writeText(value);
+            btn.classList.add('copied');
+            if (label) label.textContent = 'Copied!';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                if (label) label.textContent = 'Copy';
+            }, 1600);
+        } catch (e) {
+            window.location.href = `mailto:${value}`;
+        }
+    });
+});
+
+// Subtle Parallax on Background Orbs
+const orbs = document.querySelectorAll('.bg-orb');
+window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5);
+    const y = (e.clientY / window.innerHeight - 0.5);
+    orbs.forEach((orb, i) => {
+        const depth = (i + 1) * 14;
+        orb.style.translate = `${(x * depth).toFixed(1)}px ${(y * depth).toFixed(1)}px`;
+    });
+}, { passive: true });

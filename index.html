@@ -6,7 +6,7 @@
     <title>Hieu Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="Images/icon.png">
 
@@ -19,6 +19,12 @@
     <meta name="citation_pdf_url" content="https://hieuphampm.github.io/Articals/BuildinganAdaptiveVietnameseLicensePlateRecognition.pdf">
 </head>
 <body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" data-scroll-progress></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+
     <!-- Custom Cursor -->
     <div class="cursor-dot" data-cursor-dot></div>
     <div class="cursor-outline" data-cursor-outline></div>
@@ -56,6 +62,7 @@
                     <img src="Images\ava.jpg" alt="Profile Photo" class="profile-img">
                     <div class="img-glow"></div>
                 </div>
+                <div class="status-chip"><span class="pulse-dot"></span>AI Engineer @ Ngoc Dung Aesthetic</div>
                 <h1 class="typing-container"><span class="typing-text">Phuoc Minh Hieu PHAM</span></h1>
                 <p class="subtitle gradient-text">Bachelor Student | Information Technology</p>
                 <p class="affiliation">University of Management and Technology HCMC</p>
@@ -69,13 +76,58 @@
         </div>
     </section>
 
+    <!-- Tech Marquee -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span>Python</span><i>✦</i>
+                <span>PyTorch</span><i>✦</i>
+                <span>Transformers</span><i>✦</i>
+                <span>vLLM</span><i>✦</i>
+                <span>LLMs</span><i>✦</i>
+                <span>ASR</span><i>✦</i>
+                <span>NLP</span><i>✦</i>
+                <span>Computer Vision</span><i>✦</i>
+                <span>YOLOv8</span><i>✦</i>
+                <span>Diffusion Models</span><i>✦</i>
+            </div>
+            <div class="marquee-group">
+                <span>Python</span><i>✦</i>
+                <span>PyTorch</span><i>✦</i>
+                <span>Transformers</span><i>✦</i>
+                <span>vLLM</span><i>✦</i>
+                <span>LLMs</span><i>✦</i>
+                <span>ASR</span><i>✦</i>
+                <span>NLP</span><i>✦</i>
+                <span>Computer Vision</span><i>✦</i>
+                <span>YOLOv8</span><i>✦</i>
+                <span>Diffusion Models</span><i>✦</i>
+            </div>
+        </div>
+    </div>
+
     <!-- About Section -->
     <section id="about" class="section reveal">
         <div class="container">
-            <h2 class="section-title">About<span class="dot">.</span></h2>
+            <div class="section-head">
+                <span class="section-overline">01 / Introduction</span>
+                <h2 class="section-title">About<span class="dot">.</span></h2>
+            </div>
             <div class="about-bento glass-card spotlight-card">
-                <p>I'm a passionate Information Technology student majoring in <strong>Data Science</strong> with a strong foundation in <strong>AI</strong>. Currently pursuing a Bachelor's degree at University of Management and Technology HCMC.</p>
-                <p>I am passionate about extracting insights from complex datasets and building AI (Computer Vision and Deep Learning) systems. In my spare time, I enjoy researching and testing new AI models to understand their behavior and improve their performance.</p>
+                <p>I'm an AI Engineer and Information Technology graduate (<strong>Data Science</strong>) from the University of Management and Technology HCMC, with hands-on experience in <strong>Computer Vision</strong>, <strong>Speech Recognition</strong>, and <strong>Deep Learning</strong> systems.</p>
+                <p>Currently, I work at <strong>Ngoc Dung Aesthetic Company Limited</strong>, where I fine-tuned ChunkFormer for long-form Vietnamese speech recognition (16% WER), deployed it as a GPU-backed API, and serve an LLM with vLLM to post-process and correct transcripts.</p>
+                <p>Before that, I led undergraduate research on an Automatic License Plate Recognition system combining YOLOv8, MobileNetV3, Swin2SR, and PARSeq, reaching 96.07% character-level accuracy. I was Team Lead and First Author of the resulting publication. At Motorola Solutions, I built a CNN classifier with 99% accuracy and used diffusion models to address data bias and class imbalance within a 24GB VRAM budget.</p>
+                <p>I enjoy the full lifecycle of AI work: data collection and annotation, model experimentation, optimization, and deployment. In my spare time, I study new models to understand how they behave and how to make them better.</p>
+                <div class="skill-chips">
+                    <span class="tag">Python</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Transformers</span>
+                    <span class="tag">vLLM</span>
+                    <span class="tag">ASR</span>
+                    <span class="tag">NLP</span>
+                    <span class="tag">YOLOv8</span>
+                    <span class="tag">Computer Vision</span>
+                </div>
             </div>
         </div>
     </section>
@@ -83,24 +135,52 @@
     <!-- Work Experience -->
     <section id="experience" class="section reveal">
         <div class="container">
-            <h2 class="section-title">Work Experience<span class="dot">.</span></h2>
+            <div class="section-head">
+                <span class="section-overline">02 / Career</span>
+                <h2 class="section-title">Work Experience<span class="dot">.</span></h2>
+            </div>
             <div class="timeline">
+<div class="timeline-item reveal slide-right is-current">
+    <div class="timeline-dot"></div>
+    <div class="timeline-content glass-card spotlight-card">
+        <div class="exp-header">
+            <h3>AI Engineer</h3>
+            <span class="exp-badge glow-badge badge-current">Oct 2026 – Present</span>
+        </div>
+        <p class="company gradient-text">NGOC DUNG AESTHETIC COMPANY LIMITED</p>
+        <ul class="exp-bullets">
+            <li>Transitioned to a full-time role, taking ownership of the end-to-end ASR and LLM post-processing pipeline in production.</li>
+            <li>Continuing to develop and optimize NLP and audio processing models to enhance business operations.</li>
+        </ul>
+        <div class="tags">
+            <span class="tag">ASR</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">vLLM</span>
+            <span class="tag">NLP</span>
+            <span class="tag">AI</span>
+        </div>
+    </div>
+</div>
 <div class="timeline-item reveal slide-right">
     <div class="timeline-dot"></div>
     <div class="timeline-content glass-card spotlight-card">
         <div class="exp-header">
             <h3>AI Engineer Intern</h3>
-            <span class="exp-badge glow-badge">Aug 2026 – Present</span>
+            <span class="exp-badge glow-badge">Aug 2026 – Oct 2026</span>
         </div>
         <p class="company gradient-text">NGOC DUNG AESTHETIC COMPANY LIMITED</p>
         <ul class="exp-bullets">
-            <li>Focused on developing and optimizing NLP and audio processing models to enhance business operations.</li>
-            <li>Researched and implemented AI-driven solutions for text and speech data analysis.</li>
+            <li>Fine-tuned ChunkFormer for long-form speech recognition on Vietnamese, reaching 16% WER on the test set.</li>
+            <li>Deployed the ASR model on a GPU server and exposed it as an API for the system.</li>
+            <li>Served Qwen3.8-27B with vLLM for post-processing and correcting transcripts, using an OpenAI-compatible API endpoint.</li>
         </ul>
         <div class="tags">
+            <span class="tag">ChunkFormer</span>
+            <span class="tag">vLLM</span>
+            <span class="tag">Qwen3.8-27B</span>
+            <span class="tag">ASR</span>
             <span class="tag">NLP</span>
-            <span class="tag">Audio Processing</span>
-            <span class="tag">AI</span>
+            <span class="tag">GPU Deployment</span>
         </div>
     </div>
 </div>
@@ -156,7 +236,10 @@
     <!-- Publications Section -->
     <section id="publications" class="section reveal">
         <div class="container">
-            <h2 class="section-title">Publications<span class="dot">.</span></h2>
+            <div class="section-head">
+                <span class="section-overline">03 / Research</span>
+                <h2 class="section-title">Publications<span class="dot">.</span></h2>
+            </div>
             
             <div class="publication glass-card spotlight-card reveal slide-up">
                 <h3>Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning</h3>
@@ -183,7 +266,10 @@
     <!-- Projects Section -->
     <section id="projects" class="section reveal">
         <div class="container">
-            <h2 class="section-title">Projects<span class="dot">.</span></h2>
+            <div class="section-head">
+                <span class="section-overline">04 / Build</span>
+                <h2 class="section-title">Projects<span class="dot">.</span></h2>
+            </div>
 
             <div class="bento-grid">
                 <div class="project glass-card spotlight-card reveal slide-up" style="transition-delay: 0.1s">
@@ -216,7 +302,10 @@
     <!-- Certificates Section -->
     <section id="certificates" class="section reveal">
         <div class="container">
-            <h2 class="section-title">Certificates<span class="dot">.</span></h2>
+            <div class="section-head">
+                <span class="section-overline">05 / Achievements</span>
+                <h2 class="section-title">Certificates<span class="dot">.</span></h2>
+            </div>
             
             <div class="cert-filters reveal slide-up">
                 <button class="cert-filter active glass-btn" data-filter="all">All</button>
@@ -323,9 +412,18 @@
     <!-- Contact Section -->
     <section id="contact" class="section reveal">
         <div class="container contact-container glass-card spotlight-card">
-            <h2 class="section-title text-center">Let's Connect<span class="dot">.</span></h2>
+            <div class="section-head center">
+                <span class="section-overline">06 / Get in touch</span>
+                <h2 class="section-title text-center">Let's Connect<span class="dot">.</span></h2>
+            </div>
             <p class="text-center">Feel free to reach out to me via email</p>
-            <a href="mailto:hieuphamminh976@gmail.com" class="contact-email glow-text">hieuphamminh976@gmail.com</a>
+            <div class="email-row">
+                <a href="mailto:hieuphamminh976@gmail.com" class="contact-email glow-text">hieuphamminh976@gmail.com</a>
+                <button class="copy-btn glass-btn" data-copy="hieuphamminh976@gmail.com" aria-label="Copy email address">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy</span>
+                </button>
+            </div>
             
             <div class="address-box">
                 <p>University of Management and Technology HCMC<br>
@@ -340,6 +438,11 @@
             <p>&copy; 2026 Phuoc Minh Hieu PHAM. Powered by GitHub Pages.</p>
         </div>
     </footer>
+
+    <!-- Back to Top -->
+    <button class="scroll-top" data-scroll-top aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
 
     <script src="script.js"></script>
 </body>
