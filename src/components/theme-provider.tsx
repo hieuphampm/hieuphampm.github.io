@@ -28,18 +28,23 @@ export function ThemeProvider({
   storageKey = "hieu-portfolio-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
+  const [theme, setTheme] = useState<Theme>(defaultTheme)
+  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">(
+    defaultTheme === "light" ? "light" : "dark"
   )
 
-  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">(() => {
-    if (theme === "system") {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(storageKey) as Theme | null
+      if (stored && stored !== theme) {
+        setTheme(stored)
+      }
+    } catch {
+      // Ignore storage access errors
     }
-    return theme
-  })
+    // Only sync from storage once after hydration
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storageKey])
 
   useEffect(() => {
     const root = window.document.documentElement
@@ -64,7 +69,11 @@ export function ThemeProvider({
     theme,
     resolvedTheme,
     setTheme: (nextTheme: Theme) => {
-      localStorage.setItem(storageKey, nextTheme)
+      try {
+        localStorage.setItem(storageKey, nextTheme)
+      } catch {
+        // Ignore storage errors
+      }
       setTheme(nextTheme)
     },
   }

@@ -57,7 +57,7 @@ export function HeroSection() {
       >
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 py-16 text-center sm:px-6 lg:py-24"
         >
@@ -73,6 +73,8 @@ export function HeroSection() {
               <AvatarImage
                 src={PROFILE.avatar}
                 alt={PROFILE.name}
+                width={128}
+                height={128}
                 className="object-cover"
               />
               <AvatarFallback className="text-lg font-semibold">

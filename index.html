@@ -6,9 +6,49 @@
     <title>Phuoc Minh Hieu PHAM — AI Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Phuoc Minh Hieu PHAM — AI Engineer specializing in Vietnamese Speech Recognition (ASR), LLMs & vLLM serving, Computer Vision, and Deep Learning systems."
+      content="Phuoc Minh Hieu PHAM — AI Engineer building Vietnamese ASR (16% WER), vLLM serving, and Computer Vision systems. DCEST 2026 First Author."
     />
+    <meta name="author" content="Phuoc Minh Hieu PHAM" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://hieuphampm.github.io/" />
+    <link rel="llms" href="/llms.txt" />
     <link rel="icon" type="image/png" href="Images/icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Phuoc Minh Hieu PHAM" />
+    <meta property="og:title" content="Phuoc Minh Hieu PHAM — AI Engineer" />
+    <meta
+      property="og:description"
+      content="AI Engineer building Vietnamese ASR (16% WER), vLLM serving, and Computer Vision systems. DCEST 2026 First Author."
+    />
+    <meta property="og:url" content="https://hieuphampm.github.io/" />
+    <meta
+      property="og:image"
+      content="https://hieuphampm.github.io/Images/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Phuoc Minh Hieu PHAM — AI Engineer Portfolio"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Phuoc Minh Hieu PHAM — AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI Engineer building Vietnamese ASR (16% WER), vLLM serving, and Computer Vision systems. DCEST 2026 First Author."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hieuphampm.github.io/Images/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Phuoc Minh Hieu PHAM — AI Engineer Portfolio"
+    />
 
     <!-- Google Scholar Citation Metadata -->
     <meta
@@ -25,25 +65,75 @@
       content="https://hieuphampm.github.io/Articals/BuildinganAdaptiveVietnameseLicensePlateRecognition.pdf"
     />
 
-    <script>
-      ;(function () {
-        try {
-          var stored = localStorage.getItem('hieu-portfolio-theme')
-          var theme = stored || 'dark'
-          var root = document.documentElement
-          root.classList.remove('light', 'dark')
-          if (theme === 'system') {
-            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-            root.classList.add(dark ? 'dark' : 'light')
-          } else {
-            root.classList.add(theme)
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://hieuphampm.github.io/#website",
+            "url": "https://hieuphampm.github.io/",
+            "name": "Phuoc Minh Hieu PHAM — AI Engineer",
+            "description": "Portfolio of Phuoc Minh Hieu PHAM, AI Engineer specializing in Vietnamese ASR, vLLM, and Computer Vision.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://hieuphampm.github.io/#person",
+            "name": "Phuoc Minh Hieu PHAM",
+            "alternateName": "Pham Phuoc Minh Hieu",
+            "url": "https://hieuphampm.github.io/",
+            "image": "https://hieuphampm.github.io/Images/ava.jpg",
+            "jobTitle": "AI Engineer",
+            "email": "mailto:hieuphamminh976@gmail.com",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Ngoc Dung Aesthetic Company Limited"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Management and Technology HCMC"
+            },
+            "knowsAbout": [
+              "Speech Recognition",
+              "Large Language Models",
+              "vLLM",
+              "Computer Vision",
+              "Deep Learning",
+              "Diffusion Models",
+              "PyTorch"
+            ],
+            "sameAs": [
+              "https://github.com/hieuphampm",
+              "https://www.linkedin.com/in/hieupham976/",
+              "https://scholar.google.com/citations?hl=en&user=mTX8xQoAAAAJ"
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://hieuphampm.github.io/#publication-dcest-2026",
+            "headline": "Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning",
+            "datePublished": "2026",
+            "isPartOf": {
+              "@type": "Event",
+              "name": "DCEST 2026"
+            },
+            "author": [
+              { "@type": "Person", "name": "Pham Phuoc Minh Hieu", "@id": "https://hieuphampm.github.io/#person" },
+              { "@type": "Person", "name": "Cao Sy Sieu" },
+              { "@type": "Person", "name": "Huynh Le Phu Trung" }
+            ],
+            "url": "https://zenodo.org/records/19471924?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImY5OWU1ZDUxLWFmZDQtNDM5Yi1iMjg1LWViNGQ3ZTQxNTNjZiIsImRhdGEiOnt9LCJyYW5kb20iOiJjOTI3MGEwMzE5NDVkY2YxZjhjNjY4NmVkZmViMGMwOSJ9.WWc4DUIVOAdV1zt5wEiWpIWJo0dbZmcYgi-Tb1v9ndd75rIyH5xZ0mjU5jzOkgvlKzSJrOCddoqv_XKgtIdXcA"
           }
-        } catch (e) {}
-      })()
+        ]
+      }
     </script>
+
+    <script>(function(){try{var t=localStorage.getItem('hieu-portfolio-theme')||'dark',r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t)}catch(e){}})()</script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

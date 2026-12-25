@@ -1,0 +1,30 @@
+# Phuoc Minh Hieu PHAM — AI Engineer
+
+> Portfolio of Phuoc Minh Hieu PHAM, AI Engineer at Ngoc Dung Aesthetic Company Limited and Information Technology (Data Science) graduate from the University of Management and Technology HCMC.
+
+## Summary
+- **Role:** AI Engineer (Speech Recognition / ASR, LLMs & vLLM serving, Computer Vision, Deep Learning Systems)
+- **Current Company:** Ngoc Dung Aesthetic Company Limited (Oct 2026 – Present; previously AI Engineer Intern Aug 2026 – Oct 2026)
+- **Previous Experience:** Undergraduate Researcher at University of Management and Technology HCMC (Oct 2025 – Mar 2026); Data Science Intern at Motorola Solutions R&D Center Vietnam (Sep 2025 – Dec 2025)
+- **Location:** Ho Chi Minh City, Vietnam
+- **Email:** hieuphamminh976@gmail.com
+
+## Key Benchmarks
+- **Vietnamese Long-Form ASR + vLLM:** Fine-tuned ChunkFormer reaching 16% WER (84.0% word accuracy), deployed as a GPU-backed API with Qwen3.8-27B served via vLLM for transcript post-processing.
+- **Multi-Task Vietnamese ALPR (DCEST 2026):** Combined YOLOv8, MobileNetV3, Swin2SR, and PARSeq reaching 96.07% character-level accuracy (Team Lead & First Author).
+- **Industrial Computer Vision (Motorola Solutions R&D):** Built CNN classifier achieving 99.0% accuracy using Diffusion Models and GANs for class-imbalance mitigation within a 24GB VRAM budget.
+
+## Publication
+- [Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning (DCEST 2026)](https://zenodo.org/records/19471924?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImY5OWU1ZDUxLWFmZDQtNDM5Yi1iMjg1LWViNGQ3ZTQxNTNjZiIsImRhdGEiOnt9LCJyYW5kb20iOiJjOTI3MGEwMzE5NDVkY2YxZjhjNjY4NmVkZmViMGMwOSJ9.WWc4DUIVOAdV1zt5wEiWpIWJo0dbZmcYgi-Tb1v9ndd75rIyH5xZ0mjU5jzOkgvlKzSJrOCddoqv_XKgtIdXcA): Pham Phuoc Minh Hieu, Cao Sy Sieu, Huynh Le Phu Trung.
+
+## Open-Source Projects
+- [Outpainting for License Plate Data Augmentation](https://github.com/hieuphampm/Outpainting-for-License-Plate-Data-Augmentation): Deep generative image outpainting for context-consistent license plate augmentation.
+- [Vehicle Orientation Classification System](https://github.com/hieuphampm/Vehicle-Orientation-Classification-System): Deep learning vehicle viewing orientation classification pipeline.
+- [Face Recognition using Metric Learning](https://github.com/hieuphampm/Face_Recognition_using_Metric_Learning): Metric learning facial recognition trained with Triplet Loss embeddings.
+
+## Links
+- Website: https://hieuphampm.github.io/
+- Markdown version: https://hieuphampm.github.io/index.md
+- GitHub: https://github.com/hieuphampm
+- LinkedIn: https://www.linkedin.com/in/hieupham976/
+- Google Scholar: https://scholar.google.com/citations?hl=en&user=mTX8xQoAAAAJ

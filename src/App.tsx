@@ -8,7 +8,7 @@ import { AnalyticsSection } from "@/components/AnalyticsSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
 import { PublicationSection } from "@/components/PublicationSection"
 import { ProjectsSection } from "@/components/ProjectsSection"
-import { ContactSection } from "@/components/ContactSection"
+import { ContactSection, SiteFooter } from "@/components/ContactSection"
 import { Separator } from "@/components/ui/separator"
 
 export function App() {
@@ -18,9 +18,9 @@ export function App() {
         <div className="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
           <Navbar />
 
-          <HeroSection />
-
           <main>
+            <HeroSection />
+
             <ScrollIndex
               scroller="window"
               selector="h2[data-scroll-index]"
@@ -39,6 +39,8 @@ export function App() {
               <ContactSection />
             </ScrollIndex>
           </main>
+
+          <SiteFooter />
         </div>
       </MotionConfig>
     </ThemeProvider>

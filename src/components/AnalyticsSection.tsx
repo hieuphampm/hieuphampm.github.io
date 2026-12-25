@@ -1,16 +1,6 @@
-import { useMemo, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { motion } from "motion/react"
 import { AudioLines, CheckCircle2, Eye, Sparkles } from "lucide-react"
-import { BarChart } from "@/components/charts/bar-chart"
-import { Bar } from "@/components/charts/bar"
-import { BarXAxis } from "@/components/charts/bar-x-axis"
-import { Grid } from "@/components/charts/grid"
-import { ChartTooltip } from "@/components/charts/tooltip"
-import { RadarChart } from "@/components/charts/radar-chart"
-import { RadarGrid } from "@/components/charts/radar-grid"
-import { RadarAxis } from "@/components/charts/radar-axis"
-import { RadarLabels } from "@/components/charts/radar-labels"
-import { RadarArea } from "@/components/charts/radar-area"
 import SmoothTab, { type SwipeTabItem } from "@/components/kokonutui/smooth-tab"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -25,13 +15,97 @@ import {
   MODEL_BENCHMARKS,
   PIPELINE_DEEP_DIVES,
   RADAR_METRICS,
-  RADAR_SERIES,
 } from "@/data/portfolio"
+
+const LazyBenchmarksCharts = lazy(
+  () => import("@/components/BenchmarksCharts")
+)
 
 const PIPELINE_ICONS = [AudioLines, Eye, Sparkles] as const
 
+function ChartsFallback() {
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+      <Card className="h-full">
+        <CardHeader>
+          <CardTitle>Model Accuracy Benchmarks (%)</CardTitle>
+          <CardDescription>
+            Achieved accuracy vs. pre-optimization baseline across deployed
+            systems
+          </CardDescription>
+          <CardAction>
+            <Badge variant="outline" className="font-mono text-[11px]">
+              Bklit Bar
+            </Badge>
+          </CardAction>
+        </CardHeader>
+        <CardContent className="space-y-3 pt-2">
+          {MODEL_BENCHMARKS.map((item) => (
+            <div
+              key={item.model}
+              className="flex items-center justify-between rounded-lg border border-border bg-secondary/30 px-3 py-2.5 text-xs"
+            >
+              <div>
+                <p className="font-medium text-foreground">{item.model}</p>
+                <p className="text-muted-foreground">{item.context}</p>
+              </div>
+              <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
+                {item.score}%
+              </span>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      <Card className="h-full">
+        <CardHeader>
+          <CardTitle>AI Engineering &amp; Research Profile</CardTitle>
+          <CardDescription>
+            Focus across Production Engineering and Applied Research domains
+          </CardDescription>
+          <CardAction>
+            <Badge variant="outline" className="font-mono text-[11px]">
+              Bklit Radar
+            </Badge>
+          </CardAction>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2 pt-2">
+          {RADAR_METRICS.map((metric) => (
+            <Badge
+              key={metric.key}
+              variant="secondary"
+              className="font-mono text-xs"
+            >
+              {metric.label}
+            </Badge>
+          ))}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
 export function AnalyticsSection() {
-  const [hoveredRadar, setHoveredRadar] = useState<number | null>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const [shouldLoadCharts, setShouldLoadCharts] = useState(false)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadCharts(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "320px 0px" }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const pipelineTabs = useMemo<SwipeTabItem[]>(
     () =>
@@ -95,6 +169,7 @@ export function AnalyticsSection() {
 
   return (
     <motion.section
+      ref={sectionRef}
       id="analytics"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -104,7 +179,7 @@ export function AnalyticsSection() {
     >
       <div className="mb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          02 / Benchmarks & Capabilities
+          02 / Benchmarks &amp; Capabilities
         </p>
         <h2
           data-scroll-index="true"
@@ -119,133 +194,14 @@ export function AnalyticsSection() {
         </p>
       </div>
 
-      {/* Two-Column Bklit Charts Grid */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Bklit BarChart: Reported Model Accuracy vs Baseline */}
-        <motion.div
-          whileHover={{ y: -3 }}
-          transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        >
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle>Model Accuracy Benchmarks (%)</CardTitle>
-              <CardDescription>
-                Achieved accuracy vs. pre-optimization baseline across deployed
-                systems
-              </CardDescription>
-              <CardAction>
-                <Badge variant="outline" className="font-mono text-[11px]">
-                  Bklit Bar
-                </Badge>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="flex flex-col justify-between gap-4">
-              <div className="w-full pt-2">
-                <BarChart
-                  data={MODEL_BENCHMARKS}
-                  xDataKey="shortLabel"
-                  aspectRatio="16 / 10"
-                >
-                  <Grid horizontal />
-                  <Bar
-                    dataKey="score"
-                    fill="var(--chart-line-primary)"
-                    lineCap="round"
-                  />
-                  <Bar
-                    dataKey="baseline"
-                    fill="var(--chart-line-secondary)"
-                    lineCap="round"
-                  />
-                  <BarXAxis showAllLabels />
-                  <ChartTooltip />
-                </BarChart>
-              </div>
-
-              <div className="space-y-2 border-t border-border pt-3 text-xs text-muted-foreground">
-                {MODEL_BENCHMARKS.map((item) => (
-                  <div
-                    key={item.model}
-                    className="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <span className="font-medium text-foreground">
-                      {item.model}
-                    </span>
-                    <span className="font-mono tabular-nums">
-                      {item.metricLabel}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        {/* Bklit RadarChart: AI Domain Competency Profile */}
-        <motion.div
-          whileHover={{ y: -3 }}
-          transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        >
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle>AI Engineering &amp; Research Profile</CardTitle>
-              <CardDescription>
-                Hover or click vertices to inspect focus across Production vs.
-                Applied Research
-              </CardDescription>
-              <CardAction>
-                <Badge variant="outline" className="font-mono text-[11px]">
-                  Bklit Radar
-                </Badge>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="flex flex-col items-center justify-between gap-4">
-              <div className="flex w-full items-center justify-center">
-                <RadarChart
-                  data={RADAR_SERIES}
-                  metrics={RADAR_METRICS}
-                  size={330}
-                  levels={5}
-                  margin={56}
-                  hoveredIndex={hoveredRadar}
-                  onHoverChange={setHoveredRadar}
-                  lockOnPointClick
-                >
-                  <RadarGrid showLabels />
-                  <RadarAxis />
-                  <RadarLabels interactive fontSize={11} offset={20} />
-                  {RADAR_SERIES.map((series, index) => (
-                    <RadarArea key={series.label} index={index} />
-                  ))}
-                </RadarChart>
-              </div>
-
-              <div className="flex w-full flex-wrap items-center justify-center gap-3 border-t border-border pt-3">
-                {RADAR_SERIES.map((series, index) => (
-                  <motion.button
-                    key={series.label}
-                    type="button"
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.96 }}
-                    onMouseEnter={() => setHoveredRadar(index)}
-                    onMouseLeave={() => setHoveredRadar(null)}
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-secondary/50 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
-                  >
-                    <span
-                      className="size-2.5 rounded-full"
-                      style={{
-                        backgroundColor:
-                          index === 0 ? "var(--chart-1)" : "var(--chart-2)",
-                      }}
-                    />
-                    {series.label}
-                  </motion.button>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
+      {/* Deferred Bklit Charts: keeps initial bundle lean & SSR HTML rich */}
+      {shouldLoadCharts ? (
+        <Suspense fallback={<ChartsFallback />}>
+          <LazyBenchmarksCharts />
+        </Suspense>
+      ) : (
+        <ChartsFallback />
+      )}
 
       {/* Kokonut SmoothTab: Interactive Swipeable Architecture Deep-Dives */}
       <div className="mt-8">
