@@ -1,449 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hieu Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="Images/icon.png">
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phuoc Minh Hieu PHAM — AI Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Phuoc Minh Hieu PHAM — AI Engineer specializing in Vietnamese Speech Recognition (ASR), LLMs & vLLM serving, Computer Vision, and Deep Learning systems."
+    />
+    <link rel="icon" type="image/png" href="Images/icon.png" />
 
-    <meta name="citation_title" content="Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning">
-    <meta name="citation_author" content="Pham Phuoc Minh Hieu">
-    <meta name="citation_author" content="Cao Sy Sieu">
-    <meta name="citation_author" content="Huynh Le Phu Trung">
-    <meta name="citation_publication_date" content="2026">
-    <meta name="citation_conference_title" content="DCEST 2026">
-    <meta name="citation_pdf_url" content="https://hieuphampm.github.io/Articals/BuildinganAdaptiveVietnameseLicensePlateRecognition.pdf">
-</head>
-<body>
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" data-scroll-progress></div>
+    <!-- Google Scholar Citation Metadata -->
+    <meta
+      name="citation_title"
+      content="Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning"
+    />
+    <meta name="citation_author" content="Pham Phuoc Minh Hieu" />
+    <meta name="citation_author" content="Cao Sy Sieu" />
+    <meta name="citation_author" content="Huynh Le Phu Trung" />
+    <meta name="citation_publication_date" content="2026" />
+    <meta name="citation_conference_title" content="DCEST 2026" />
+    <meta
+      name="citation_pdf_url"
+      content="https://hieuphampm.github.io/Articals/BuildinganAdaptiveVietnameseLicensePlateRecognition.pdf"
+    />
 
-    <!-- Noise Overlay -->
-    <div class="noise-overlay" aria-hidden="true"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
-
-    <!-- Background Orbs -->
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar glass-nav">
-        <div class="container">
-            <div class="nav-brand glow-text">Phuoc Minh Hieu PHAM</div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#publications" class="nav-link">Publications</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#certificates" class="nav-link">Certificates</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero reveal">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="profile-img-container">
-                    <img src="Images\ava.jpg" alt="Profile Photo" class="profile-img">
-                    <div class="img-glow"></div>
-                </div>
-                <div class="status-chip"><span class="pulse-dot"></span>AI Engineer @ Ngoc Dung Aesthetic</div>
-                <h1 class="typing-container"><span class="typing-text">Phuoc Minh Hieu PHAM</span></h1>
-                <p class="subtitle gradient-text">Bachelor Student | Information Technology</p>
-                <p class="affiliation">University of Management and Technology HCMC</p>
-                <div class="social-links">
-                    <a href="mailto:hieuphamminh976@gmail.com" aria-label="Email" class="glass-btn">Email</a>
-                    <a href="https://scholar.google.com/citations?hl=en&user=mTX8xQoAAAAJ&sortby=title&view_op=list_works&gmla=AKzYXQ2fmbAgCGHgizt4ntdH3kLG02cqaBUnq-ivP7CFdstEjoz4MOOl2VRKZ9ZB80zUF21pzdLq_ifsKhp_Ypwd" target="_blank" aria-label="Google Scholar" class="glass-btn">Scholar</a>
-                    <a href="https://github.com/hieuphampm" target="_blank" aria-label="GitHub" class="glass-btn">GitHub</a>
-                    <a href="https://www.linkedin.com/in/hieupham976/" target="_blank" aria-label="LinkedIn" class="glass-btn">LinkedIn</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tech Marquee -->
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <div class="marquee-group">
-                <span>Python</span><i>✦</i>
-                <span>PyTorch</span><i>✦</i>
-                <span>Transformers</span><i>✦</i>
-                <span>vLLM</span><i>✦</i>
-                <span>LLMs</span><i>✦</i>
-                <span>ASR</span><i>✦</i>
-                <span>NLP</span><i>✦</i>
-                <span>Computer Vision</span><i>✦</i>
-                <span>YOLOv8</span><i>✦</i>
-                <span>Diffusion Models</span><i>✦</i>
-            </div>
-            <div class="marquee-group">
-                <span>Python</span><i>✦</i>
-                <span>PyTorch</span><i>✦</i>
-                <span>Transformers</span><i>✦</i>
-                <span>vLLM</span><i>✦</i>
-                <span>LLMs</span><i>✦</i>
-                <span>ASR</span><i>✦</i>
-                <span>NLP</span><i>✦</i>
-                <span>Computer Vision</span><i>✦</i>
-                <span>YOLOv8</span><i>✦</i>
-                <span>Diffusion Models</span><i>✦</i>
-            </div>
-        </div>
-    </div>
-
-    <!-- About Section -->
-    <section id="about" class="section reveal">
-        <div class="container">
-            <div class="section-head">
-                <span class="section-overline">01 / Introduction</span>
-                <h2 class="section-title">About<span class="dot">.</span></h2>
-            </div>
-            <div class="about-bento glass-card spotlight-card">
-                <p>I'm an AI Engineer and Information Technology graduate (<strong>Data Science</strong>) from the University of Management and Technology HCMC, with hands-on experience in <strong>Computer Vision</strong>, <strong>Speech Recognition</strong>, and <strong>Deep Learning</strong> systems.</p>
-                <p>Currently, I work at <strong>Ngoc Dung Aesthetic Company Limited</strong>, where I fine-tuned ChunkFormer for long-form Vietnamese speech recognition (16% WER), deployed it as a GPU-backed API, and serve an LLM with vLLM to post-process and correct transcripts.</p>
-                <p>Before that, I led undergraduate research on an Automatic License Plate Recognition system combining YOLOv8, MobileNetV3, Swin2SR, and PARSeq, reaching 96.07% character-level accuracy. I was Team Lead and First Author of the resulting publication. At Motorola Solutions, I built a CNN classifier with 99% accuracy and used diffusion models to address data bias and class imbalance within a 24GB VRAM budget.</p>
-                <p>I enjoy the full lifecycle of AI work: data collection and annotation, model experimentation, optimization, and deployment. In my spare time, I study new models to understand how they behave and how to make them better.</p>
-                <div class="skill-chips">
-                    <span class="tag">Python</span>
-                    <span class="tag">PyTorch</span>
-                    <span class="tag">Transformers</span>
-                    <span class="tag">vLLM</span>
-                    <span class="tag">ASR</span>
-                    <span class="tag">NLP</span>
-                    <span class="tag">YOLOv8</span>
-                    <span class="tag">Computer Vision</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Work Experience -->
-    <section id="experience" class="section reveal">
-        <div class="container">
-            <div class="section-head">
-                <span class="section-overline">02 / Career</span>
-                <h2 class="section-title">Work Experience<span class="dot">.</span></h2>
-            </div>
-            <div class="timeline">
-<div class="timeline-item reveal slide-right is-current">
-    <div class="timeline-dot"></div>
-    <div class="timeline-content glass-card spotlight-card">
-        <div class="exp-header">
-            <h3>AI Engineer</h3>
-            <span class="exp-badge glow-badge badge-current">Oct 2026 – Present</span>
-        </div>
-        <p class="company gradient-text">NGOC DUNG AESTHETIC COMPANY LIMITED</p>
-        <ul class="exp-bullets">
-            <li>Transitioned to a full-time role, taking ownership of the end-to-end ASR and LLM post-processing pipeline in production.</li>
-            <li>Continuing to develop and optimize NLP and audio processing models to enhance business operations.</li>
-        </ul>
-        <div class="tags">
-            <span class="tag">ASR</span>
-            <span class="tag">LLMs</span>
-            <span class="tag">vLLM</span>
-            <span class="tag">NLP</span>
-            <span class="tag">AI</span>
-        </div>
-    </div>
-</div>
-<div class="timeline-item reveal slide-right">
-    <div class="timeline-dot"></div>
-    <div class="timeline-content glass-card spotlight-card">
-        <div class="exp-header">
-            <h3>AI Engineer Intern</h3>
-            <span class="exp-badge glow-badge">Aug 2026 – Oct 2026</span>
-        </div>
-        <p class="company gradient-text">NGOC DUNG AESTHETIC COMPANY LIMITED</p>
-        <ul class="exp-bullets">
-            <li>Fine-tuned ChunkFormer for long-form speech recognition on Vietnamese, reaching 16% WER on the test set.</li>
-            <li>Deployed the ASR model on a GPU server and exposed it as an API for the system.</li>
-            <li>Served Qwen3.8-27B with vLLM for post-processing and correcting transcripts, using an OpenAI-compatible API endpoint.</li>
-        </ul>
-        <div class="tags">
-            <span class="tag">ChunkFormer</span>
-            <span class="tag">vLLM</span>
-            <span class="tag">Qwen3.8-27B</span>
-            <span class="tag">ASR</span>
-            <span class="tag">NLP</span>
-            <span class="tag">GPU Deployment</span>
-        </div>
-    </div>
-</div>
-                <div class="timeline-item reveal slide-right">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content glass-card spotlight-card">
-                        <div class="exp-header">
-                            <h3>Undergraduate Researcher</h3>
-                            <span class="exp-badge glow-badge">Oct 2025 – Mar 2026</span>
-                        </div>
-                        <p class="company gradient-text">University of Management and Technology HCMC</p>
-                        <ul class="exp-bullets">
-                            <li>Designed and optimized multi‑task deep learning architecture (YOLOv8, MobileNetV3, Swin2SR, PARSeq) for ALPR system, achieving 96.07% character accuracy.</li>
-                            <li>Served as team lead and first author, coordinating research activities while leading model development, experimentation, and result analysis.</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">Deep Learning</span>
-                            <span class="tag">Computer Vision</span>
-                            <span class="tag">YOLOv8</span>
-                            <span class="tag">MobileNetV3</span>
-                            <span class="tag">Swin2SR</span>
-                            <span class="tag">PARSeq</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item reveal slide-right">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content glass-card spotlight-card">
-                        <div class="exp-header">
-                            <h3>Data Science Intern</h3>
-                            <span class="exp-badge glow-badge">Sep 2025 – Dec 2025</span>
-                        </div>
-                        <p class="company gradient-text">Motorola Solutions R&D Center Vietnam</p>
-                        <ul class="exp-bullets">
-                            <li>Developed and optimized end-to-end Computer Vision pipelines, covering data engineering, model architecture design (CNNs, Transformers), and performance evaluation for real-world classification and image generation tasks.</li>
-                            <li>Implemented Generative AI solutions (Diffusion Models, GANs) for advanced data augmentation and image synthesis, addressing data scarcity and class imbalance in production datasets.</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">Computer Vision</span>
-                            <span class="tag">CNNs</span>
-                            <span class="tag">Transformers</span>
-                            <span class="tag">Diffusion Models</span>
-                            <span class="tag">GANs</span>
-                            <span class="tag">Data Augmentation</span>
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications" class="section reveal">
-        <div class="container">
-            <div class="section-head">
-                <span class="section-overline">03 / Research</span>
-                <h2 class="section-title">Publications<span class="dot">.</span></h2>
-            </div>
-            
-            <div class="publication glass-card spotlight-card reveal slide-up">
-                <h3>Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning</h3>
-                
-                <p class="authors">
-                    <strong>Pham Phuoc Minh Hieu</strong>, Cao Sy Sieu, Huynh Le Phu Trung
-                </p>
-                
-                <span class="venue badge">DCEST 2026</span>
-                
-                <p class="abstract">
-                    Automatic License Plate Recognition (ALPR) is an essential component of intelligent transportation, yet its performance is often significantly degraded by real-world image distortions and regional plate format complexities. This research addresses these challenges by proposing a highly adaptive, multi-task deep learning framework specifically designed for the Vietnamese license plate context...
-                </p>
-                <div class="pub-links">
-                    <a href="https://zenodo.org/records/19471924?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImY5OWU1ZDUxLWFmZDQtNDM5Yi1iMjg1LWViNGQ3ZTQxNTNjZiIsImRhdGEiOnt9LCJyYW5kb20iOiJjOTI3MGEwMzE5NDVkY2YxZjhjNjY4NmVkZmViMGMwOSJ9.WWc4DUIVOAdV1zt5wEiWpIWJo0dbZmcYgi-Tb1v9ndd75rIyH5xZ0mjU5jzOkgvlKzSJrOCddoqv_XKgtIdXcA" target="_blank" class="glass-btn primary-btn">
-                        <span>Read PDF</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section reveal">
-        <div class="container">
-            <div class="section-head">
-                <span class="section-overline">04 / Build</span>
-                <h2 class="section-title">Projects<span class="dot">.</span></h2>
-            </div>
-
-            <div class="bento-grid">
-                <div class="project glass-card spotlight-card reveal slide-up" style="transition-delay: 0.1s">
-                    <h3>Outpainting for License Plate Data Augmentation</h3>
-                    <p>This project employs Image Outpainting techniques, using deep learning models to predict and generate image segments that extend beyond the original canvas while maintaining consistency in content, lighting, and texture.</p>
-                    <div class="pub-links">
-                        <a href="https://github.com/hieuphampm/Outpainting-for-License-Plate-Data-Augmentation" target="_blank" class="glass-btn">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
-                    </div>
-                </div>
-
-                <div class="project glass-card spotlight-card reveal slide-up" style="transition-delay: 0.2s">
-                    <h3>Vehicle Orientation Classification System</h3>
-                    <p>The Vehicle Orientation Classification System is a deep learning-based project designed to automatically recognize and classify the orientation of vehicles from images.</p>
-                    <div class="pub-links">
-                        <a href="https://github.com/hieuphampm/Vehicle-Orientation-Classification-System" target="_blank" class="glass-btn">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
-                    </div>
-                </div>
-
-                <div class="project glass-card spotlight-card reveal slide-up" style="transition-delay: 0.3s">
-                    <h3>Face Recognition</h3>
-                    <p>A deep learning project that uses metric learning with Triplet Loss to recognize faces by learning discriminative embeddings. Similar faces are mapped closer together, enabling accurate matching.</p>
-                    <div class="pub-links">
-                        <a href="https://github.com/hieuphampm/Face_Recognition_using_Metric_Learning" target="_blank" class="glass-btn">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section id="certificates" class="section reveal">
-        <div class="container">
-            <div class="section-head">
-                <span class="section-overline">05 / Achievements</span>
-                <h2 class="section-title">Certificates<span class="dot">.</span></h2>
-            </div>
-            
-            <div class="cert-filters reveal slide-up">
-                <button class="cert-filter active glass-btn" data-filter="all">All</button>
-                <button class="cert-filter glass-btn" data-filter="skills">Skills</button>
-                <button class="cert-filter glass-btn" data-filter="soft-skills">Soft Skills</button>
-                <button class="cert-filter glass-btn" data-filter="media">Media</button>
-                <button class="cert-filter glass-btn" data-filter="social">Social</button>
-            </div>
-
-            <div class="cert-grid">
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="skills" style="transition-delay: 0.1s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/skills/ai_funds.png" alt="AI Fundamentals" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Skills</span>
-                            <h3 class="cert-title">AI Fundamentals</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="skills" style="transition-delay: 0.2s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/skills/data_literacy.jpg" alt="DATA LITERACY" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Skills</span>
-                            <h3 class="cert-title">DATA LITERACY</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="skills" style="transition-delay: 0.3s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/skills/web_des.jpg" alt="Modern Web Design" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Skills</span>
-                            <h3 class="cert-title">Modern Web Design</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="soft-skills" style="transition-delay: 0.1s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/soft_skill/gemini.png" alt="Gemini University Student" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Soft Skills</span>
-                            <h3 class="cert-title">Gemini University Student</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="soft-skills" style="transition-delay: 0.2s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/soft_skill/debate.jpg" alt="Debate" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Soft Skills</span>
-                            <h3 class="cert-title">Debate</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="media" style="transition-delay: 0.3s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/media/media_ambassador.png" alt="The Best Media Ambassador from La Géostoire" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Media</span>
-                            <h3 class="cert-title">The Best Media Ambassador from La Géostoire</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="media" style="transition-delay: 0.1s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/media/storytellers.png" alt="StoryTeller 2023" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Media</span>
-                            <h3 class="cert-title">StoryTeller 2023</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="social" style="transition-delay: 0.2s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/assistant/icms.jpg" alt="University Representative Assistant for ICMS" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Social</span>
-                            <h3 class="cert-title">University Representative Assistant for ICMS</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card spotlight-card reveal slide-up" data-category="social" style="transition-delay: 0.3s">
-                    <div class="cert-magic-wrapper">
-                        <img src="Images/certs/assistant/latrobe.png" alt="University Representative Assistant for LaTrobe" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="cert-tag">Social</span>
-                            <h3 class="cert-title">University Representative Assistant for LaTrobe</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section reveal">
-        <div class="container contact-container glass-card spotlight-card">
-            <div class="section-head center">
-                <span class="section-overline">06 / Get in touch</span>
-                <h2 class="section-title text-center">Let's Connect<span class="dot">.</span></h2>
-            </div>
-            <p class="text-center">Feel free to reach out to me via email</p>
-            <div class="email-row">
-                <a href="mailto:hieuphamminh976@gmail.com" class="contact-email glow-text">hieuphamminh976@gmail.com</a>
-                <button class="copy-btn glass-btn" data-copy="hieuphamminh976@gmail.com" aria-label="Copy email address">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span>Copy</span>
-                </button>
-            </div>
-            
-            <div class="address-box">
-                <p>University of Management and Technology HCMC<br>
-                Ho Chi Minh city, 70000</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="glass-footer">
-        <div class="container">
-            <p>&copy; 2026 Phuoc Minh Hieu PHAM. Powered by GitHub Pages.</p>
-        </div>
-    </footer>
-
-    <!-- Back to Top -->
-    <button class="scroll-top" data-scroll-top aria-label="Back to top">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-
-    <script src="script.js"></script>
-</body>
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('hieu-portfolio-theme')
+          var theme = stored || 'dark'
+          var root = document.documentElement
+          root.classList.remove('light', 'dark')
+          if (theme === 'system') {
+            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+            root.classList.add(dark ? 'dark' : 'light')
+          } else {
+            root.classList.add(theme)
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
