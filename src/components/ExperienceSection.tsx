@@ -1,5 +1,5 @@
 import { motion } from "motion/react"
-import { Briefcase, Calendar } from "lucide-react"
+import { Briefcase, Calendar, GraduationCap } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import {
   Card,
@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { EXPERIENCES } from "@/data/portfolio"
+import { EDUCATION, EXPERIENCES } from "@/data/portfolio"
 
 export function ExperienceSection() {
   return (
@@ -23,7 +23,7 @@ export function ExperienceSection() {
     >
       <div className="mb-10">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          03 / Career
+          03 / Career &amp; Education
         </p>
         <h2
           data-scroll-index="true"
@@ -84,6 +84,7 @@ export function ExperienceSection() {
                     </CardTitle>
                     <CardDescription className="font-medium text-foreground/80">
                       {exp.company}
+                      {exp.location ? ` · ${exp.location}` : ""}
                     </CardDescription>
                     <CardAction>
                       <Badge
@@ -132,6 +133,35 @@ export function ExperienceSection() {
                 </Card>
               </motion.div>
             </motion.article>
+          ))}
+        </div>
+      </div>
+
+      {/* Education from LinkedIn Profile */}
+      <div className="mt-12">
+        <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground">
+          <GraduationCap className="size-5 text-muted-foreground" />
+          Education
+        </h3>
+        <div className="grid gap-4 md:grid-cols-2">
+          {EDUCATION.map((edu) => (
+            <motion.div
+              key={edu.id}
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 320, damping: 26 }}
+            >
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="text-base">{edu.institution}</CardTitle>
+                  <CardDescription>{edu.program}</CardDescription>
+                  <CardAction>
+                    <Badge variant="outline" className="font-mono text-[11px]">
+                      {edu.period}
+                    </Badge>
+                  </CardAction>
+                </CardHeader>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -97,7 +97,7 @@ export function AboutSection() {
       },
       {
         id: "motorola-genai",
-        title: "Motorola R&D CV",
+        title: "Motorola Solutions CV",
         icon: <Sparkles className="size-4" />,
         defaultSpan: 2,
         render: () => (
@@ -107,8 +107,8 @@ export function AboutSection() {
                 99.0%
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                CNN classifier accuracy with Diffusion & GAN data augmentation
-                within a 24GB VRAM budget.
+                CNN classifier on 4,900 curated samples with Diffusion synthesis
+                under a 24GB VRAM budget.
               </p>
             </div>
           </div>
@@ -179,10 +179,10 @@ export function AboutSection() {
       >
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle>AI Engineer & Applied Deep Learning Researcher</CardTitle>
+            <CardTitle>Applied AI Engineer &amp; First-Author Researcher</CardTitle>
             <CardDescription>
-              Information Technology (Data Science) · University of Management
-              and Technology HCMC
+              Speech AI (ASR), Local LLM Serving (vLLM) &amp; Computer Vision ·
+              Ho Chi Minh City, Vietnam
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">

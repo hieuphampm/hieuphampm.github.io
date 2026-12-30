@@ -1,29 +1,32 @@
-# Phuoc Minh Hieu PHAM — AI Engineer
+# Phuoc Minh Hieu PHAM — Applied AI Engineer
 
-> Portfolio of Phuoc Minh Hieu PHAM, AI Engineer at Ngoc Dung Aesthetic Company Limited and Information Technology (Data Science) graduate from the University of Management and Technology HCMC.
+> Portfolio of Phuoc Minh Hieu PHAM — Applied AI Engineer specializing in Vietnamese Speech Recognition (ASR), local LLM serving (vLLM), Computer Vision, and end-to-end GPU deployment. First-Author AI Researcher (DCEST 2026) and ex-Motorola Solutions Data Science Intern.
 
 ## Summary
-- **Role:** AI Engineer (Speech Recognition / ASR, LLMs & vLLM serving, Computer Vision, Deep Learning Systems)
-- **Current Company:** Ngoc Dung Aesthetic Company Limited (Oct 2026 – Present; previously AI Engineer Intern Aug 2026 – Oct 2026)
-- **Previous Experience:** Undergraduate Researcher at University of Management and Technology HCMC (Oct 2025 – Mar 2026); Data Science Intern at Motorola Solutions R&D Center Vietnam (Sep 2025 – Dec 2025)
+- **Role:** Applied AI Engineer (Speech AI / ASR, Local LLMs & vLLM Serving, Computer Vision, Prompt Engineering, End-to-End GPU Deployment)
+- **Current Company:** Thẩm Mỹ Viện Ngọc Dung (Aug 2026 – Present; converted to Full-Time AI Engineer in Oct 2026)
+- **Previous Experience:** Undergraduate Student Researcher at UMT University HCMC (Oct 2025 – Mar 2026); Data Science Intern at Motorola Solutions (Sep 2025 – Dec 2025)
+- **Education:** Bachelor's degree in Information Technology, University of Management and Technology HCMC (Sep 2022 – Jun 2026); The Industrial Immersion Camp: Global Citizen Fellowship, Universitas Negeri Jakarta (Jun 2025)
 - **Location:** Ho Chi Minh City, Vietnam
 - **Email:** hieuphamminh976@gmail.com
 
 ## Key Benchmarks
-- **Vietnamese Long-Form ASR + vLLM:** Fine-tuned ChunkFormer reaching 16% WER (84.0% word accuracy), deployed as a GPU-backed API with Qwen3.8-27B served via vLLM for transcript post-processing.
-- **Multi-Task Vietnamese ALPR (DCEST 2026):** Combined YOLOv8, MobileNetV3, Swin2SR, and PARSeq reaching 96.07% character-level accuracy (Team Lead & First Author).
-- **Industrial Computer Vision (Motorola Solutions R&D):** Built CNN classifier achieving 99.0% accuracy using Diffusion Models and GANs for class-imbalance mitigation within a 24GB VRAM budget.
+- **Production Speech & LLM Pipeline (Thẩm Mỹ Viện Ngọc Dung):** Fine-tuned ChunkFormer for long-form Vietnamese ASR reaching 16% WER (84.0% word accuracy), deployed as a low-latency GPU-backed API paired with Qwen3.8-27B served via vLLM (OpenAI-compatible endpoint) powering downstream CRM/ERP workflows.
+- **Multi-Task Vietnamese ALPR (UMT | DCEST 2026):** Combined YOLOv8, MobileNetV3, Swin2SR, and PARSeq reaching 96.07% character-level accuracy (Team Lead & First Author).
+- **Computer Vision & Generative AI (Motorola Solutions):** Curated a 4,900-sample dataset for a 99.0%-accuracy CNN classifier and optimized a Diffusion model within strict edge-like 24GB VRAM constraints to mitigate class imbalance.
 
 ## Publication
 - [Building an Adaptive Vietnamese License Plate Recognition and Retrieval System using Multi-Task Deep Learning (DCEST 2026)](https://zenodo.org/records/19471924?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImY5OWU1ZDUxLWFmZDQtNDM5Yi1iMjg1LWViNGQ3ZTQxNTNjZiIsImRhdGEiOnt9LCJyYW5kb20iOiJjOTI3MGEwMzE5NDVkY2YxZjhjNjY4NmVkZmViMGMwOSJ9.WWc4DUIVOAdV1zt5wEiWpIWJo0dbZmcYgi-Tb1v9ndd75rIyH5xZ0mjU5jzOkgvlKzSJrOCddoqv_XKgtIdXcA): Pham Phuoc Minh Hieu, Cao Sy Sieu, Huynh Le Phu Trung.
 
-## Open-Source Projects
+## Featured & Open-Source Projects
+- [NOCTRA Ecosystem — Privacy-First AI & MCP Platform](https://noctra-green.vercel.app/) ([GitHub](https://github.com/hieuphampm/Noctra)): Privacy-first Android AI Chat (NOCTRA AI), Desktop AI Agent & MCP Platform (NOCTRA STUDIO with Tauri 2, Rust, SQLite), custom Skills, browser automation, and SSH server workflows.
 - [Outpainting for License Plate Data Augmentation](https://github.com/hieuphampm/Outpainting-for-License-Plate-Data-Augmentation): Deep generative image outpainting for context-consistent license plate augmentation.
 - [Vehicle Orientation Classification System](https://github.com/hieuphampm/Vehicle-Orientation-Classification-System): Deep learning vehicle viewing orientation classification pipeline.
 - [Face Recognition using Metric Learning](https://github.com/hieuphampm/Face_Recognition_using_Metric_Learning): Metric learning facial recognition trained with Triplet Loss embeddings.
 
 ## Links
 - Website: https://hieuphampm.github.io/
+- NOCTRA Live: https://noctra-green.vercel.app/
 - Markdown version: https://hieuphampm.github.io/index.md
 - GitHub: https://github.com/hieuphampm
 - LinkedIn: https://www.linkedin.com/in/hieupham976/

@@ -9,9 +9,17 @@ export interface ExperienceItem {
   role: string
   company: string
   period: string
+  location?: string
   isCurrent?: boolean
   bullets: string[]
   tags: string[]
+}
+
+export interface EducationItem {
+  id: string
+  institution: string
+  program: string
+  period: string
 }
 
 export interface ProjectItem {
@@ -21,6 +29,7 @@ export interface ProjectItem {
   description: string
   highlights: string[]
   githubUrl: string
+  liveUrl?: string
   tags: string[]
 }
 
@@ -47,11 +56,13 @@ export interface PipelineDetail {
 export const PROFILE = {
   name: "Phuoc Minh Hieu PHAM",
   shortName: "Hieu PHAM",
-  role: "AI Engineer",
-  status: "AI Engineer @ Ngoc Dung Aesthetic",
-  subtitle: "AI Engineer · Information Technology (Data Science)",
-  affiliation: "University of Management and Technology HCMC",
-  location: "Ho Chi Minh City, 70000, Vietnam",
+  role: "Applied AI Engineer",
+  status: "Applied AI Engineer @ Thẩm Mỹ Viện Ngọc Dung",
+  subtitle:
+    "Applied AI Engineer · Speech AI (ASR), LLM Serving (vLLM) & Computer Vision",
+  affiliation:
+    "University of Management and Technology HCMC · ex-Motorola Solutions",
+  location: "Ho Chi Minh City, Vietnam",
   email: "hieuphamminh976@gmail.com",
   avatar: "Images/ava.jpg",
   socials: {
@@ -73,23 +84,36 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const TYPEWRITER_ROLES = [
-  { text: "AI Engineer", deleteAfter: true, pauseAfter: 2000 },
-  { text: "Vietnamese ASR & vLLM Systems", deleteAfter: true, pauseAfter: 2000 },
-  { text: "Computer Vision Researcher", deleteAfter: true, pauseAfter: 2000 },
-  { text: "Full-Lifecycle Deep Learning", deleteAfter: true, pauseAfter: 2000 },
+  { text: "Applied AI Engineer", deleteAfter: true, pauseAfter: 2000 },
+  {
+    text: "Speech AI (ASR) & Local LLM Serving (vLLM)",
+    deleteAfter: true,
+    pauseAfter: 2000,
+  },
+  {
+    text: "End-to-End GPU Deployment & Computer Vision",
+    deleteAfter: true,
+    pauseAfter: 2000,
+  },
+  {
+    text: "First-Author AI Researcher (DCEST 2026)",
+    deleteAfter: true,
+    pauseAfter: 2000,
+  },
 ]
 
 export const TECH_STACK = [
   "Python",
   "PyTorch",
-  "Transformers",
-  "vLLM",
+  "Speech AI (ASR)",
   "ChunkFormer",
+  "vLLM",
+  "Local LLMs",
   "Qwen3.8-27B",
-  "ASR",
-  "NLP",
-  "LLMs",
+  "OpenAI-compatible APIs",
+  "Prompt Engineering",
   "Computer Vision",
+  "OCR",
   "YOLOv8",
   "PARSeq",
   "Swin2SR",
@@ -98,23 +122,23 @@ export const TECH_STACK = [
 ]
 
 export const ABOUT_PARAGRAPHS = [
-  "I'm an AI Engineer and Information Technology graduate (Data Science) from the University of Management and Technology HCMC, with hands-on experience in Computer Vision, Speech Recognition, and Deep Learning systems.",
-  "Currently, I work at Ngoc Dung Aesthetic Company Limited, where I fine-tuned ChunkFormer for long-form Vietnamese speech recognition (16% WER), deployed it as a GPU-backed API, and serve an LLM with vLLM to post-process and correct transcripts.",
-  "Before that, I led undergraduate research on an Automatic License Plate Recognition system combining YOLOv8, MobileNetV3, Swin2SR, and PARSeq, reaching 96.07% character-level accuracy. I was Team Lead and First Author of the resulting publication. At Motorola Solutions, I built a CNN classifier with 99% accuracy and used diffusion models to address data bias and class imbalance within a 24GB VRAM budget.",
-  "I enjoy the full lifecycle of AI work: data collection and annotation, model experimentation, optimization, and deployment. In my spare time, I study new models to understand how they behave and how to make them better.",
+  "I build and deploy end-to-end AI systems that run reliably in production—specializing in Vietnamese Speech Recognition (ASR) and local LLM serving under tight GPU budgets. With production engineering experience in ASR and LLM inference, a Data Science internship at Motorola Solutions, and a First-Author publication (DCEST 2026), I bridge research-grade modeling with real-world deployment.",
+  "Production Speech & LLM Pipeline (Ngoc Dung): I own end-to-end Vietnamese long-form ASR (fine-tuned ChunkFormer reaching 16% WER) deployed as a GPU-backed API, paired with Qwen3.8-27B served via vLLM (OpenAI-compatible endpoint) for automated transcript correction and downstream CRM/ERP integration.",
+  "Computer Vision & Generative AI (Motorola Solutions): Curated a 4,900-sample dataset to train a 99%-accuracy CNN classifier, and optimized a Diffusion model within strict edge-like memory constraints (24GB VRAM) to synthesize high-fidelity data and mitigate class imbalance.",
+  "First-Author Deep Learning Research (UMT | DCEST 2026): Led a multi-task ALPR architecture integrating YOLOv8, MobileNetV3, Swin2SR, and PARSeq, achieving 96.07% character-level accuracy. Open to connecting with AI/ML engineers, researchers, and hiring leaders building high-impact Speech AI, efficient LLM serving, and production AI systems.",
 ]
 
 export const CORE_SKILLS = [
-  "Python",
-  "PyTorch",
-  "Transformers",
+  "Speech AI (ASR)",
+  "ChunkFormer",
   "vLLM",
-  "ASR",
-  "NLP",
-  "YOLOv8",
-  "Computer Vision",
+  "Local LLMs",
+  "Prompt Engineering",
+  "OpenAI-compatible APIs",
+  "PyTorch",
+  "YOLOv8 & PARSeq",
   "Diffusion Models",
-  "GPU Serving",
+  "GPU Deployment",
 ]
 
 export const MODEL_BENCHMARKS: BenchmarkDatum[] = [
@@ -123,8 +147,8 @@ export const MODEL_BENCHMARKS: BenchmarkDatum[] = [
     shortLabel: "CNN Classifier",
     score: 99.0,
     baseline: 91.5,
-    metricLabel: "99.0% Classification Accuracy",
-    context: "Motorola Solutions R&D · Diffusion-balanced dataset (24GB VRAM)",
+    metricLabel: "99.0% Accuracy (4,900-sample dataset)",
+    context: "Motorola Solutions · Diffusion-balanced dataset (24GB VRAM)",
   },
   {
     model: "ALPR Multi-Task",
@@ -140,7 +164,7 @@ export const MODEL_BENCHMARKS: BenchmarkDatum[] = [
     score: 84.0,
     baseline: 74.0,
     metricLabel: "84.0% Word Accuracy (16% WER)",
-    context: "Ngoc Dung Aesthetic · Fine-tuned long-form Vietnamese ASR + vLLM",
+    context: "Thẩm Mỹ Viện Ngọc Dung · Long-form Vietnamese ASR + vLLM",
   },
 ]
 
@@ -159,21 +183,21 @@ export const RADAR_SERIES = [
     values: {
       cv: 94,
       asr: 95,
-      llm: 90,
-      genai: 84,
+      llm: 92,
+      genai: 85,
       dl: 95,
-      deploy: 92,
+      deploy: 94,
     },
   },
   {
     label: "Applied Research",
     values: {
       cv: 96,
-      asr: 89,
-      llm: 85,
+      asr: 90,
+      llm: 86,
       genai: 90,
       dl: 96,
-      deploy: 82,
+      deploy: 84,
     },
   },
 ]
@@ -182,47 +206,47 @@ export const PIPELINE_DEEP_DIVES: PipelineDetail[] = [
   {
     id: "asr-llm",
     title: "Vietnamese ASR + vLLM",
-    organization: "Ngoc Dung Aesthetic Company Limited",
-    metric: "16% WER · OpenAI-compatible GPU API",
+    organization: "Thẩm Mỹ Viện Ngọc Dung",
+    metric: "16% WER · CRM/ERP GPU API",
     summary:
-      "End-to-end production audio intelligence pipeline combining fine-tuned long-form Vietnamese speech recognition with LLM transcript post-processing and domain correction.",
+      "End-to-end production Vietnamese Speech Recognition and local LLM post-processing pipeline powering automated transcript correction and downstream CRM/ERP workflows.",
     stages: [
-      "Long-form audio ingestion & segmentation",
-      "Fine-tuned ChunkFormer Vietnamese ASR (16% WER)",
-      "GPU-backed REST inference API deployment",
-      "Qwen3.8-27B served via vLLM for transcript correction",
+      "Domain-specific Vietnamese data curation & annotation",
+      "Fine-tuned ChunkFormer long-form ASR (16% WER)",
+      "Low-latency GPU-backed REST inference API",
+      "Qwen3.8-27B via vLLM OpenAI-compatible endpoint for CRM/ERP",
     ],
-    stack: ["ChunkFormer", "vLLM", "Qwen3.8-27B", "PyTorch", "GPU API"],
+    stack: ["ChunkFormer", "vLLM", "Qwen3.8-27B", "Local LLMs", "GPU API"],
   },
   {
     id: "alpr",
     title: "Multi-Task ALPR",
-    organization: "UMT HCMC · DCEST 2026 First Author",
+    organization: "UMT University HCMC · DCEST 2026 First Author",
     metric: "96.07% Character-Level Accuracy",
     summary:
-      "Adaptive Vietnamese license plate recognition and retrieval framework engineered to remain resilient under real-world motion blur, low resolution, and diverse plate formats.",
+      "Adaptive Vietnamese license plate recognition and retrieval framework engineered with full data pipelines, ablation studies, and multi-task deep learning.",
     stages: [
-      "YOLOv8 plate detection & localization",
-      "MobileNetV3 multi-task classification & routing",
+      "Data collection, annotation & augmentation pipeline",
+      "YOLOv8 plate detection & MobileNetV3 routing",
       "Swin2SR super-resolution restoration for degraded plates",
-      "PARSeq sequence recognition & retrieval",
+      "PARSeq sequence recognition & retrieval (96.07% char acc)",
     ],
     stack: ["YOLOv8", "MobileNetV3", "Swin2SR", "PARSeq", "Multi-Task DL"],
   },
   {
     id: "diffusion-cv",
     title: "Diffusion CV Augmentation",
-    organization: "Motorola Solutions R&D Center Vietnam",
-    metric: "99.0% Classifier Accuracy · 24GB VRAM",
+    organization: "Motorola Solutions · Ho Chi Minh City",
+    metric: "99.0% CNN Accuracy · 4,900 Samples · 24GB VRAM",
     summary:
-      "Computer Vision classification and generative data synthesis workflow addressing real-world class imbalance and data bias within strict single-GPU memory constraints.",
+      "Curated 4,900-sample training/validation datasets and optimized Diffusion models under strict edge-like 24GB VRAM constraints to mitigate data bias and class imbalance.",
     stages: [
-      "Data curation & class-imbalance audit",
-      "Diffusion & GAN synthetic sample generation (24GB VRAM)",
-      "CNN & Transformer architecture training",
-      "Production benchmark evaluation (99% accuracy)",
+      "4,900-sample dataset curation & imbalance audit",
+      "Edge-constrained Diffusion synthesis (24GB VRAM)",
+      "High-fidelity minority-class data augmentation",
+      "CNN classifier training & evaluation (99% accuracy)",
     ],
-    stack: ["Diffusion Models", "GANs", "CNNs", "Transformers", "PyTorch"],
+    stack: ["Diffusion Models", "CNNs", "Generative AI", "PyTorch", "24GB VRAM"],
   },
 ]
 
@@ -230,42 +254,48 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "nd-fulltime",
     role: "AI Engineer",
-    company: "NGOC DUNG AESTHETIC COMPANY LIMITED",
+    company: "Thẩm Mỹ Viện Ngọc Dung",
     period: "Oct 2026 – Present",
+    location: "Ho Chi Minh City, Vietnam",
     isCurrent: true,
     bullets: [
-      "Transitioned to a full-time role, taking ownership of the end-to-end ASR and LLM post-processing pipeline in production.",
-      "Continuing to develop and optimize NLP and audio processing models to enhance business operations.",
+      "Own end-to-end production Vietnamese Speech Recognition (ASR) and local LLM post-processing pipelines powering downstream CRM/ERP workflows.",
+      "Optimize GPU-backed ASR and vLLM inference services, maintaining reliable, low-latency OpenAI-compatible APIs for internal systems.",
+      "Build and maintain data curation, annotation, and evaluation workflows to continuously improve transcription accuracy on domain-specific Vietnamese terminology.",
+      "Partner with engineering and business stakeholders to translate raw voice transcripts into structured operational data.",
     ],
-    tags: ["ASR", "LLMs", "vLLM", "NLP", "AI"],
+    tags: ["Speech AI (ASR)", "Local LLMs", "vLLM", "OpenAI-compatible APIs", "CRM/ERP"],
   },
   {
-    id: "nd-intern",
-    role: "AI Engineer Intern",
-    company: "NGOC DUNG AESTHETIC COMPANY LIMITED",
+    id: "nd-initial",
+    role: "AI Engineer",
+    company: "Thẩm Mỹ Viện Ngọc Dung",
     period: "Aug 2026 – Oct 2026",
+    location: "Ho Chi Minh City, Vietnam",
     bullets: [
-      "Fine-tuned ChunkFormer for long-form speech recognition on Vietnamese, reaching 16% WER on the test set.",
-      "Deployed the ASR model on a GPU server and exposed it as an API for the system.",
-      "Served Qwen3.8-27B with vLLM for post-processing and correcting transcripts, using an OpenAI-compatible API endpoint.",
+      "Fine-tuned ChunkFormer for long-form Vietnamese speech recognition, achieving 16% WER on the test set.",
+      "Deployed the ASR model on a GPU server and exposed it as a production-ready API for internal system integration.",
+      "Served Qwen3.8-27B with vLLM via an OpenAI-compatible API endpoint to post-process and correct raw ASR transcripts.",
+      "Converted to a Full-Time AI Engineer role after 3 months based on production delivery.",
     ],
     tags: [
       "ChunkFormer",
       "vLLM",
       "Qwen3.8-27B",
       "ASR",
-      "NLP",
       "GPU Deployment",
     ],
   },
   {
     id: "umt-researcher",
-    role: "Undergraduate Researcher",
-    company: "University of Management and Technology HCMC",
+    role: "Undergraduate Student Researcher",
+    company: "UMT University HCMC",
     period: "Oct 2025 – Mar 2026",
+    location: "Ho Chi Minh City, Vietnam",
     bullets: [
-      "Designed and optimized multi-task deep learning architecture (YOLOv8, MobileNetV3, Swin2SR, PARSeq) for ALPR system, achieving 96.07% character accuracy.",
-      "Served as team lead and first author, coordinating research activities while leading model development, experimentation, and result analysis.",
+      "Designed and optimized a multi-task deep learning architecture integrating YOLOv8, MobileNetV3, Swin2SR, and PARSeq for Automatic License Plate Recognition (ALPR), achieving 96.07% character-level accuracy.",
+      "Led research execution as Team Lead and First Author, owning experimental design, ablation studies, model optimization, and paper publication (DCEST 2026).",
+      "Built end-to-end AI data pipelines covering data collection, annotation, preprocessing, augmentation, and dataset management for robust real-world ALPR training.",
     ],
     tags: [
       "Deep Learning",
@@ -279,20 +309,36 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "motorola-intern",
     role: "Data Science Intern",
-    company: "Motorola Solutions R&D Center Vietnam",
+    company: "Motorola Solutions",
     period: "Sep 2025 – Dec 2025",
+    location: "Ho Chi Minh City, Vietnam",
     bullets: [
-      "Developed and optimized end-to-end Computer Vision pipelines, covering data engineering, model architecture design (CNNs, Transformers), and performance evaluation for real-world classification and image generation tasks.",
-      "Implemented Generative AI solutions (Diffusion Models, GANs) for advanced data augmentation and image synthesis, addressing data scarcity and class imbalance in production datasets.",
+      "Curated and maintained high-quality training and validation datasets of 4,900 samples, developing a CNN-based classifier achieving 99% accuracy.",
+      "Applied Generative AI to mitigate data bias and class imbalance, optimizing a Diffusion model within strict edge-like memory constraints (24GB VRAM) to synthesize high-fidelity training data.",
     ],
     tags: [
       "Computer Vision",
       "CNNs",
-      "Transformers",
       "Diffusion Models",
-      "GANs",
-      "Data Augmentation",
+      "Generative AI",
+      "24GB VRAM",
+      "Data Curation",
     ],
+  },
+]
+
+export const EDUCATION: EducationItem[] = [
+  {
+    id: "umt-bachelor",
+    institution: "University of Management and Technology HCMC",
+    program: "Bachelor's degree, Information Technology",
+    period: "Sep 2022 – Jun 2026",
+  },
+  {
+    id: "unj-fellowship",
+    institution: "Universitas Negeri Jakarta",
+    program: "The Industrial Immersion Camp: Global Citizen Fellowship",
+    period: "Jun 2025",
   },
 ]
 
@@ -315,6 +361,20 @@ export const PUBLICATION = {
 } as const
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "noctra-ecosystem",
+    title: "NOCTRA Ecosystem — Privacy-First AI & MCP Platform",
+    category: "AI Agents & MCP",
+    description:
+      "Privacy-first AI ecosystem featuring NOCTRA AI for Android chat, NOCTRA STUDIO desktop AI agent & MCP platform (Tauri 2, Rust, SQLite), custom Skills, browser automation, and SSH server workflows.",
+    highlights: [
+      "NOCTRA AI (Android) & NOCTRA STUDIO (Desktop MCP)",
+      "Custom Agents, Skills, Browser & SSH Automation",
+    ],
+    liveUrl: "https://noctra-green.vercel.app/",
+    githubUrl: "https://github.com/hieuphampm/Noctra",
+    tags: ["AI Agents", "MCP", "Tauri 2", "Rust", "SQLite", "Android"],
+  },
   {
     id: "outpainting-alpr",
     title: "Outpainting for License Plate Data Augmentation",

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowUpRight, FolderGit2, GitBranch } from "lucide-react"
+import { ArrowUpRight, FolderGit2, GitBranch, Globe } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,6 +17,7 @@ import { PROJECTS } from "@/data/portfolio"
 
 const CATEGORIES = [
   "All",
+  "AI Agents & MCP",
   "Generative CV",
   "Computer Vision",
   "Representation Learning",
@@ -66,7 +67,7 @@ export function ProjectsSection() {
         </Tabs>
       </div>
 
-      <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, idx) => (
             <motion.div
@@ -128,11 +129,38 @@ export function ProjectsSection() {
                   </div>
                 </CardContent>
 
-                <CardFooter>
+                <CardFooter className="flex flex-wrap gap-2">
+                  {project.liveUrl && (
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex-1 min-w-[140px]"
+                    >
+                      <Button
+                        variant="default"
+                        className="w-full justify-between"
+                        render={
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open live site for ${project.title}`}
+                          />
+                        }
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Globe className="size-4" />
+                          Live Website
+                        </span>
+                        <ArrowUpRight className="size-4" />
+                      </Button>
+                    </motion.div>
+                  )}
+
                   <motion.div
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    className="w-full"
+                    className="flex-1 min-w-[140px]"
                   >
                     <Button
                       variant="outline"
@@ -142,12 +170,13 @@ export function ProjectsSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`View ${project.title} on GitHub`}
                         />
                       }
                     >
                       <span className="inline-flex items-center gap-2">
                         <GitBranch className="size-4" />
-                        View on GitHub
+                        GitHub
                       </span>
                       <ArrowUpRight className="size-4" />
                     </Button>
